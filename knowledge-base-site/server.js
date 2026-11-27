@@ -230,10 +230,31 @@ const BUYER_HTML = `<!DOCTYPE html>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #FFF7ED; color: #1F2430; }
-  header { background: linear-gradient(120deg,#FF5D8F,#FF9F1C,#2EC4B6,#4361EE); color:#fff; padding: 28px 16px 22px; text-align:center; }
-  header h1 { font-size: 28px; letter-spacing: 1px; }
-  header p { margin-top: 8px; font-size: 14px; opacity: .95; }
-  .pricebar { display:inline-block; margin-top:14px; background:#fff; color:#E0245E; font-weight:700; padding:8px 18px; border-radius:999px; font-size:15px; }
+  .hero { background:#fff; padding: 30px 16px 10px; border-bottom:1px solid #F5E9DC; }
+  .hero .in { max-width: 1080px; margin: 0 auto; }
+  .badge { display:inline-flex; align-items:center; gap:7px; background:#1F2430; color:#fff; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; }
+  .badge .dot { width:8px; height:8px; border-radius:50%; background:#2EE6A8; display:inline-block; }
+  .hero h1 { font-size:44px; line-height:1.18; font-weight:900; margin:18px 0 14px; letter-spacing:1px; }
+  .hero h1 .p { color:#FF5D8F; } .hero h1 .t { color:#12B886; }
+  @media(max-width:640px){ .hero h1{ font-size:31px; } }
+  .hero .sub { font-size:16px; line-height:1.8; color:#4A4238; max-width:780px; }
+  .pricecard { display:flex; align-items:center; gap:16px; flex-wrap:wrap; border:2px solid #FFB020; border-radius:18px; padding:18px 22px; margin:22px 0 18px; background:#FFFDF7; box-shadow:0 4px 18px rgba(255,159,28,.12); }
+  .pricecard .pc-l { font-size:17px; font-weight:800; }
+  .pricecard .pc-p { font-size:38px; font-weight:900; color:#F03E3E; line-height:1; }
+  .pricecard .pc-r { font-size:13.5px; color:#555; line-height:1.65; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:6px 0 18px; }
+  @media(max-width:640px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+  .stat { border:1.5px solid #F1E4D8; border-radius:16px; padding:16px; background:#fff; }
+  .stat .n { font-size:30px; font-weight:900; line-height:1.1; }
+  .stat .l { font-size:13px; color:#666; margin-top:4px; }
+  .n.pink{color:#FF5D8F} .n.orange{color:#FF8A3D} .n.teal{color:#12B5A5} .n.purple{color:#7B61C9}
+  .feats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px; }
+  @media(max-width:800px){ .feats{ grid-template-columns:1fr; } }
+  .feat { display:flex; gap:12px; border-top:1.5px solid #F1E4D8; padding:16px 2px 2px; }
+  .feat .fi { flex:none; width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:21px; }
+  .fi.f1{ background:#FFE3EC; } .fi.f2{ background:#FFF3BF; } .fi.f3{ background:#D3F9D8; }
+  .feat h3 { font-size:16px; margin-bottom:5px; }
+  .feat p { font-size:13.5px; color:#555; line-height:1.65; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
   .unlock { background:#fff; border:2px dashed #FF9F1C; border-radius:16px; padding:16px; margin-bottom:16px; }
   .unlock h2 { font-size:17px; margin-bottom:6px; }
@@ -278,11 +299,29 @@ const BUYER_HTML = `<!DOCTYPE html>
 </style>
 </head>
 <body>
-<header>
-  <h1>📚 知识库</h1>
-  <p>学习成长 · 拼豆图纸，持续上新</p>
-  <div class="pricebar">全库年卡 ¥39.9 · 有效期1年（首次激活当天起算365天）· 一人一卡 · 含有效期内全部现有内容 + 上新</div>
-</header>
+<section class="hero">
+  <div class="in">
+    <span class="badge"><span class="dot"></span>资源持续上新中</span>
+    <h1>一个不断长大的<br><span class="p">电子资源</span><span class="t">知识库</span></h1>
+    <p class="sub">动画、绘本、拼豆图纸……所有资源按分类整理好，目录在这里全部公开。<b>全库年卡 ¥39.9，一张卡密解锁整个知识库</b>，有效期 1 年，从首次激活当天起算 365 天，有效期内上新的内容也一并包含。</p>
+    <div class="pricecard">
+      <span class="pc-l">全库年卡</span>
+      <span class="pc-p">¥39.9</span>
+      <span class="pc-r">含有效期内全部现有内容 + 上新<br>一人一卡 · 首次激活起 365 天</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n pink" id="statEntries">–</div><div class="l">条精选资源</div></div>
+      <div class="stat"><div class="n orange" id="statCats">–</div><div class="l">大分类</div></div>
+      <div class="stat"><div class="n teal">1221+</div><div class="l">拼豆图纸子项</div></div>
+      <div class="stat"><div class="n purple">1 年</div><div class="l">首次激活起算 365 天</div></div>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="fi f1">🔒</div><div><h3>先看目录，再决定</h3><p>全部资源的标题、分类和内容清单都在这一页，网盘链接在解锁后显示。</p></div></div>
+      <div class="feat"><div class="fi f2">🔑</div><div><h3>一人一卡 · 年卡 365 天</h3><p>每位买家一张专属卡密，从首次激活当天起算 365 天；未激活不计时，卡密泄露可单独作废，不影响其他买家。</p></div></div>
+      <div class="feat"><div class="fi f3">🔄</div><div><h3>有效期内上新自动包含</h3><p>知识库会持续归纳新资源，年卡有效期内上新的内容直接就能看，不需要再付一次费。</p></div></div>
+    </div>
+  </div>
+</section>
 <div class="wrap">
   <div class="validbar" id="validBar"></div>
   <section class="unlock" id="unlockBox">
@@ -348,6 +387,8 @@ function loadCatalog(){
   }).catch(function(){});
 }
 function render(){
+  if (el('statEntries')) el('statEntries').textContent = state.entries.length;
+  if (el('statCats')) el('statCats').textContent = state.categories.length;
   if (state.unlocked) {
     el('validBar').style.display = 'block';
     el('validBar').textContent = '✅ 已解锁 · 年卡有效期至 ' + (state.expiresAt ? state.expiresAt.slice(0,10) : '');
