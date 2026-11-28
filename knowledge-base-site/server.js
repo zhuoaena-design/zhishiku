@@ -24,10 +24,10 @@ const BAIDU_IELTS = 'https://pan.baidu.com/s/1-mqblNDhTVjS8GkCkQiHLQ?pwd=0516';
 const BAIDU_PINDOU = 'https://pan.baidu.com/s/1Oete8w2XrYJXjhc4TPPeIg?pwd=0516';
 
 function seedData() {
-  const pindou = (id, title, summary, featured) => ({
+  const pindou = (id, title, summary, featured, icon, badge, tags) => ({
     id, title, category: '拼豆图纸', summary, details: summary,
     platform: '百度网盘', resourceUrl: BAIDU_PINDOU, extractCode: '0516',
-    featured: !!featured,
+    featured: !!featured, icon, badge, tags,
   });
   return {
     version: 1,
@@ -40,6 +40,7 @@ function seedData() {
         summary: '国语版+英语版+音频+周边练习配套，另有特辑、动画电影、外教课视频、英语课堂精讲（1-2季）、绘本+台词剧本（英文版+中英文版）、涂色卡+拼图+练习册等（部分）；配套资源不是全季都有。',
         details: '中英文版动画1-11季（国语版+英语版+音频+周边练习配套）、特辑+动画电影、外教课视频+英语课堂+精讲（1-2季）、绘本+台词剧本（英文版+中英文版）、涂色卡+拼图+练习册等（部分）。注意：配套资源不是全季都有。',
         platform: '夸克网盘', resourceUrl: QUARK_P, extractCode: '', featured: true,
+        icon: '🐷', badge: '1-11季全集', tags: ['中英文动画', '英语启蒙', '绘本剧本', '配套练习'],
       },
       {
         id: 'e2',
@@ -48,6 +49,7 @@ function seedData() {
         summary: '273个PDF（共274个文件、873.3M，永久有效），覆盖小学1-6年级古诗词汇总、中考/高考必背与鉴赏、飞花令系列、看画猜诗系列（至少40个）、诗词大会题库、节气季节主题、诗人专读。文件夹名自称281份，实际273项。',
         details: '全部PDF平铺在一个文件夹里：小学分年级汇总、中考/高考必背与鉴赏、飞花令、看画猜诗、诗词大会题库、节气季节主题、诗人专读等。文件夹名自称281份高清资料，实际为273项，以页面实际数字为准。',
         platform: '夸克网盘', resourceUrl: QUARK_G, extractCode: '', featured: false,
+        icon: '📖', badge: '273 份 PDF', tags: ['古诗词', '小学汇总', '中考高考', '飞花令'], isNew: true,
       },
       {
         id: 'e3',
@@ -56,17 +58,18 @@ function seedData() {
         summary: '11个分类文件夹+1个PDF：2026年1-4月口语题库、Simon考官全套、「雅思」大文件夹117项、雅思合集46项、词以类记28个MP3、5.5/6.5/7.0分段课件讲义、剑雅4-18真题精讲、词汇语法预备课、雅思资料包。其中「好评附赠资源库」文件夹为空，不计入内容。',
         details: '2026年1-4月雅思口语题库（4个PDF）、Simon雅思考官全套、「雅思」文件夹117项、雅思合集46项、雅思词以类记28个MP3、课件讲义按5.5/6.5/7.0分段、剑雅4-18真题+精讲、词汇语法基础预备课、雅思资料包等。另有根目录PDF《100个句子记完7000个雅思单词》。「好评附赠资源库」文件夹为空，不计入内容。',
         platform: '百度网盘', resourceUrl: BAIDU_IELTS, extractCode: '0516', featured: false,
+        icon: '🎓', badge: '11 个分类文件夹', tags: ['雅思', '口语题库', '剑雅真题', 'Simon', '分段课件'], isNew: true,
       },
-      pindou('e4', 'Hello Kitty大全（拼豆图纸）', 'Hello Kitty拼豆图纸大全，共261项：34个子文件夹（合计833个文件）加约227张散图，款式非常全。', true),
-      pindou('e5', '海绵宝宝（拼豆图纸）', '海绵宝宝拼豆图纸，共824项：约820张散图加4个文件夹，是全库数量最多的一套。', false),
-      pindou('e6', '宝可梦1-9代（拼豆图纸）', '宝可梦第1代到第9代拼豆图纸，共43项。', false),
-      pindou('e7', '海贼王（拼豆图纸）', '海贼王拼豆图纸，共30项。', false),
-      pindou('e8', '鬼灭之刃（拼豆图纸）', '鬼灭之刃拼豆图纸，共24项。', false),
-      pindou('e9', '星露谷（拼豆图纸）', '星露谷主题拼豆图纸，共22项。', false),
-      pindou('e10', '蜡笔小新（拼豆图纸）', '蜡笔小新拼豆图纸：5个子文件夹加100多张散图，另含《88款蜡笔小新拼豆图纸》PDF版（82.7M）。', false),
-      pindou('e11', '心肝豆酱大合集（拼豆图纸）', '心肝豆酱拼豆图纸大合集，共7项，持续更新中。', false),
-      pindou('e12', '三丽鸥魔法棒系列（拼豆图纸）', '三丽鸥魔法棒系列拼豆图纸，共6项。', false),
-      pindou('e13', '假面骑士（拼豆图纸）', '假面骑士拼豆图纸，共3个文件夹（分别含3、20、22个文件）。', false),
+      pindou('e4', 'Hello Kitty大全（拼豆图纸）', 'Hello Kitty拼豆图纸大全，共261项：34个子文件夹（合计833个文件）加约227张散图，款式非常全。', true, '🎀', '261 项', ['Hello Kitty', '挂件', '情侣款']),
+      pindou('e5', '海绵宝宝（拼豆图纸）', '海绵宝宝拼豆图纸，共824项：约820张散图加4个文件夹，是全库数量最多的一套。', false, '🧽', '824 项', ['海绵宝宝', '散图']),
+      pindou('e6', '宝可梦1-9代（拼豆图纸）', '宝可梦第1代到第9代拼豆图纸，共43项。', false, '⚡', '43 项', ['宝可梦', '皮卡丘', '伊布', '色号版']),
+      pindou('e7', '海贼王（拼豆图纸）', '海贼王拼豆图纸，共30项。', false, '🏴‍☠️', '30 项', ['海贼王']),
+      pindou('e8', '鬼灭之刃（拼豆图纸）', '鬼灭之刃拼豆图纸，共24项。', false, '⚔️', '24 项', ['鬼灭之刃', '九柱', '挂件']),
+      pindou('e9', '星露谷（拼豆图纸）', '星露谷主题拼豆图纸，共22项。', false, '🌾', '22 项', ['星露谷']),
+      pindou('e10', '蜡笔小新（拼豆图纸）', '蜡笔小新拼豆图纸：5个子文件夹加100多张散图，另含《88款蜡笔小新拼豆图纸》PDF版（82.7M）。', false, '🖍️', '100+ 张散图', ['蜡笔小新', 'PDF版']),
+      pindou('e11', '心肝豆酱大合集（拼豆图纸）', '心肝豆酱拼豆图纸大合集，共7项，持续更新中。', false, '💗', '7 项', ['心肝豆酱', '持续更新']),
+      pindou('e12', '三丽鸥魔法棒系列（拼豆图纸）', '三丽鸥魔法棒系列拼豆图纸，共6项。', false, '🪄', '6 项', ['三丽鸥', '魔法棒']),
+      pindou('e13', '假面骑士（拼豆图纸）', '假面骑士拼豆图纸，共3个文件夹（分别含3、20、22个文件）。', false, '🦸', '3 个文件夹', ['假面骑士']),
     ],
     cards: [],
     admin: { salt: '', hash: '' },
@@ -270,15 +273,35 @@ const BUYER_HTML = `<!DOCTYPE html>
   .tools input[type=search] { flex:1; min-width:160px; padding:10px 12px; border:1.5px solid #ddd; border-radius:999px; font-size:14px; background:#fff; }
   .chip { border:1.5px solid #4361EE; color:#4361EE; background:#fff; border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer; }
   .chip.on { background:#4361EE; color:#fff; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
-  .card { background:#fff; border-radius:16px; padding:16px; cursor:pointer; border-top:6px solid #FF9F1C; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  .card:nth-child(3n+1){border-top-color:#FF5D8F} .card:nth-child(3n+2){border-top-color:#2EC4B6} .card:nth-child(3n){border-top-color:#4361EE}
-  .card .cat { display:inline-block; font-size:11px; background:#FFF3BF; color:#7A4D00; padding:2px 8px; border-radius:999px; margin-bottom:8px; }
-  .card .feat { background:#FFE3EC; color:#C2255C; }
-  .card h3 { font-size:16px; margin-bottom:6px; line-height:1.4; }
-  .card p { font-size:13px; color:#555; line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .card .lock { margin-top:10px; font-size:12px; color:#999; }
-  .card .link { margin-top:10px; font-size:12px; color:#0A8754; font-weight:600; word-break:break-all; }
+  .sec { margin: 28px 0 4px; }
+  .sec-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sec-h .sq { width:14px; height:14px; border-radius:4px; background:#12B886; flex:none; }
+  .sec-h.c1 .sq { background:#12B886; } .sec-h.c2 .sq { background:#E64980; } .sec-h.c3 .sq { background:#F08C00; } .sec-h.c4 .sq { background:#4361EE; }
+  .sec-h h2 { font-size:25px; font-weight:900; letter-spacing:.5px; }
+  .sec-h span { font-size:13px; color:#A08B76; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .card { background:#fff; border:1.5px solid #F3E7DA; border-radius:20px; padding:18px; cursor:pointer; transition:box-shadow .15s, transform .15s; }
+  .card:hover { box-shadow:0 8px 24px rgba(160,110,60,.13); transform:translateY(-2px); }
+  .card .top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+  .icon { width:54px; height:54px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; }
+  .pill { font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; background:#E6FCF5; color:#0B8754; white-space:nowrap; }
+  .card h3 { font-size:17px; line-height:1.45; margin-bottom:7px; }
+  .newtag { display:inline-block; vertical-align:2px; background:#0CA678; color:#fff; font-size:11px; font-weight:700; padding:2.5px 8px; border-radius:7px; margin-left:7px; }
+  .feattag { background:#E64980; }
+  .card p { font-size:13.5px; color:#6B5D4F; line-height:1.6; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .tags { margin-top:11px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tags i { font-style:normal; font-size:12px; background:#FBF3E4; color:#8A6D3B; padding:4px 10px; border-radius:999px; }
+  .card .foot { margin-top:14px; padding-top:13px; border-top:1.5px dashed #F0E2D0; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .card .lock { font-size:12.5px; color:#9A8B7A; }
+  .card .link { font-size:12.5px; color:#0A8754; font-weight:600; }
+  .card .go { font-size:13px; font-weight:700; color:#E8590C; white-space:nowrap; }
+  .mchips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+  .mchips i { font-style:normal; font-size:12px; padding:4px 10px; border-radius:999px; background:#FBF3E4; color:#8A6D3B; }
+  .mchips i.c1 { background:#E6FCF5; color:#0B8754; font-weight:700; }
+  .mchips i.c2 { background:#E7F5FF; color:#1971C2; font-weight:700; }
+  .inc h4 { font-size:14px; color:#8A6D3B; margin-bottom:8px; }
+  .inc ul { padding-left:18px; font-size:14px; line-height:1.85; color:#333; }
+  .inc p { font-size:14px; line-height:1.75; color:#333; white-space:pre-wrap; }
   .support { background:#fff; border-radius:16px; padding:18px; margin-top:22px; }
   .support h2 { font-size:18px; margin-bottom:10px; }
   .support p, .support li { font-size:14px; line-height:1.7; color:#333; }
@@ -365,7 +388,8 @@ const BUYER_HTML = `<!DOCTYPE html>
     <button class="closebtn" id="modalClose">✕</button>
     <h3 id="mTitle"></h3>
     <div class="meta" id="mMeta"></div>
-    <div class="body" id="mBody"></div>
+    <div class="mchips" id="mChips"></div>
+    <div class="inc" id="mInc"></div>
     <div class="res" id="mRes"></div>
   </div>
 </div>
@@ -377,14 +401,58 @@ var state = { unlocked: false, expiresAt: '', entries: [], categories: [], cat: 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
+/* 展示字段兜底：老数据（备份导入等）没有 icon/badge/tags 时按条目 id 补齐 */
+var DISPLAY = {
+  e1:{icon:'🐷',badge:'1-11季全集',tags:['中英文动画','英语启蒙','绘本剧本','配套练习']},
+  e2:{icon:'📖',badge:'273 份 PDF',tags:['古诗词','小学汇总','中考高考','飞花令'],isNew:true},
+  e3:{icon:'🎓',badge:'11 个分类文件夹',tags:['雅思','口语题库','剑雅真题','Simon','分段课件'],isNew:true},
+  e4:{icon:'🎀',badge:'261 项',tags:['Hello Kitty','挂件','情侣款']},
+  e5:{icon:'🧽',badge:'824 项',tags:['海绵宝宝','散图']},
+  e6:{icon:'⚡',badge:'43 项',tags:['宝可梦','皮卡丘','伊布','色号版']},
+  e7:{icon:'🏴‍☠️',badge:'30 项',tags:['海贼王']},
+  e8:{icon:'⚔️',badge:'24 项',tags:['鬼灭之刃','九柱','挂件']},
+  e9:{icon:'🌾',badge:'22 项',tags:['星露谷']},
+  e10:{icon:'🖍️',badge:'100+ 张散图',tags:['蜡笔小新','PDF版']},
+  e11:{icon:'💗',badge:'7 项',tags:['心肝豆酱','持续更新']},
+  e12:{icon:'🪄',badge:'6 项',tags:['三丽鸥','魔法棒']},
+  e13:{icon:'🦸',badge:'3 个文件夹',tags:['假面骑士']}
+};
 function loadCatalog(){
   fetch('/api/catalog').then(function(r){ return r.json(); }).then(function(d){
     state.unlocked = !!d.unlocked;
     state.expiresAt = d.expiresAt || '';
-    state.entries = d.entries || [];
+    state.entries = (d.entries || []).map(function(e){
+      var f = DISPLAY[e.id];
+      if (f) {
+        if (!e.icon) e.icon = f.icon;
+        if (!e.badge) e.badge = f.badge;
+        if (!e.tags || !e.tags.length) e.tags = f.tags;
+        if (f.isNew) e.isNew = true;
+      }
+      return e;
+    });
     state.categories = d.categories || [];
     render();
   }).catch(function(){});
+}
+var ICON_BGS = ['#E7F5FF','#FFF4E6','#F3F0FF','#E6FCF5','#FFF0F6','#FEF9E7'];
+var CAT_SUBS = { '学习成长': '儿童动画 · 英语启蒙 · 古诗词 · 雅思备考', '拼豆图纸': '主题合集 · 共 1221+ 张图纸' };
+function cardHtml(e, i){
+  var foot = state.unlocked
+    ? '<span class="link">🔓 已解锁，点开查看' + esc(e.platform || '网盘') + '链接</span>'
+    : '<span class="lock">🔒 网盘链接 · 卡密解锁后可见</span>';
+  return '<article class="card" data-id="' + esc(e.id) + '">' +
+    '<div class="top"><span class="icon" style="background:' + ICON_BGS[i % ICON_BGS.length] + '">' + esc(e.icon || '📁') + '</span>' +
+    (e.badge ? '<span class="pill">' + esc(e.badge) + '</span>' : '') + '</div>' +
+    '<h3>' + esc(e.title) + (e.isNew ? '<span class="newtag">新上架</span>' : '') + (e.featured ? '<span class="newtag feattag">重点推荐</span>' : '') + '</h3>' +
+    '<p>' + esc(e.summary) + '</p>' +
+    (e.tags && e.tags.length ? '<div class="tags">' + e.tags.map(function(t){ return '<i>' + esc(t) + '</i>'; }).join('') + '</div>' : '') +
+    '<div class="foot">' + foot + '<span class="go">看清单 →</span></div></article>';
+}
+function sectionHtml(cat, ci, items){
+  var sub = CAT_SUBS[cat] || (items.length + ' 条资源');
+  return '<div class="sec"><div class="sec-h c' + ((ci % 4) + 1) + '"><span class="sq"></span><h2>' + esc(cat) + '</h2><span>' + esc(sub) + '</span></div>' +
+    '<div class="grid">' + items.map(function(e, i){ return cardHtml(e, i); }).join('') + '</div></div>';
 }
 function render(){
   if (el('statEntries')) el('statEntries').textContent = state.entries.length;
@@ -412,15 +480,19 @@ function render(){
     }
     return true;
   });
-  el('grid').innerHTML = list.length ? list.map(function(e){
-    var foot = state.unlocked
-      ? '<div class="link">🔓 已解锁，点开查看' + esc(e.platform||'网盘') + '链接</div>'
-      : '<div class="lock">🔒 网盘链接 · 卡密解锁后可见</div>';
-    return '<article class="card" data-id="' + esc(e.id) + '">' +
-      '<span class="cat">' + esc(e.category) + '</span>' +
-      (e.featured ? ' <span class="cat feat">重点推荐</span>' : '') +
-      '<h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + foot + '</article>';
-  }).join('') : '<p style="color:#888;font-size:14px;">没有找到符合的条目。</p>';
+  if (!list.length) {
+    el('grid').innerHTML = '<p style="color:#888;font-size:14px;">没有找到符合的条目。</p>';
+  } else if (state.cat === '全部' && !state.q) {
+    var html = state.categories.map(function(c, ci){
+      var items = list.filter(function(e){ return e.category === c; });
+      return items.length ? sectionHtml(c, ci, items) : '';
+    }).join('');
+    var rest = list.filter(function(e){ return state.categories.indexOf(e.category) < 0; });
+    if (rest.length) html += sectionHtml('其他资源', 2, rest);
+    el('grid').innerHTML = html;
+  } else {
+    el('grid').innerHTML = '<div class="grid" style="margin-top:22px">' + list.map(function(e, i){ return cardHtml(e, i); }).join('') + '</div>';
+  }
   var cards = el('grid').querySelectorAll('.card');
   for (var j=0;j<cards.length;j++) cards[j].onclick = function(){ openDetail(this.getAttribute('data-id')); };
 }
@@ -430,14 +502,23 @@ function openDetail(id){
   if (!e) return;
   el('mTitle').textContent = e.title;
   el('mMeta').textContent = e.category + (e.platform ? ' · ' + e.platform : '');
-  el('mBody').textContent = e.details || e.summary || '';
+  var chips = '<i class="c1">' + esc(e.category) + '</i>';
+  if (e.badge) chips += '<i class="c2">' + esc(e.badge) + '</i>';
+  if (e.tags && e.tags.length) chips += e.tags.map(function(t){ return '<i>' + esc(t) + '</i>'; }).join('');
+  el('mChips').innerHTML = chips;
+  var rawTxt = e.details || e.summary || '';
+  var parts = rawTxt.split(/[、；;。]/).map(function(s){ return s.trim(); }).filter(Boolean);
+  var asList = parts.length >= 3 && parts.every(function(s){ return s.length <= 42; });
+  el('mInc').innerHTML = '<h4>内容包含</h4>' + (asList
+    ? '<ul>' + parts.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'
+    : '<p>' + esc(rawTxt) + '</p>');
   if (state.unlocked && e.resourceUrl) {
     var html = '网盘链接：<a href="' + esc(e.resourceUrl) + '" target="_blank" rel="noopener">' + esc(e.resourceUrl) + '</a>';
     if (e.extractCode) html += '<br>提取码：<b>' + esc(e.extractCode) + '</b>';
     el('mRes').innerHTML = html;
     el('mRes').style.display = 'block';
   } else {
-    el('mRes').textContent = '🔒 网盘链接 · 卡密解锁后可见';
+    el('mRes').textContent = '🔒 网盘链接是付费内容，本页不展示。用全库年卡卡密解锁后，在有效期内即可查看本条及全库所有资源的链接。';
     el('mRes').style.display = 'block';
   }
   el('modal').style.display = 'flex';
@@ -784,6 +865,7 @@ function publicEntry(e) {
   return {
     id: e.id, title: e.title, category: e.category, summary: e.summary,
     details: e.details, platform: e.platform, featured: !!e.featured,
+    icon: e.icon || '', badge: e.badge || '', tags: Array.isArray(e.tags) ? e.tags : [], isNew: !!e.isNew,
   };
 }
 function fullEntry(e) {
@@ -958,6 +1040,11 @@ const server = http.createServer(async (req, res) => {
           featured: !!body.featured,
         };
         if (!entry.title) return sendJSON(res, 400, { error: '标题不能为空。' });
+        const prevEntry = DB.entries.find(e => e.id === entry.id);
+        if (prevEntry) { // 后台表单没有的展示字段（图标/数量徽标/标签/新上架）保留原值，避免编辑时被清掉
+          entry.icon = prevEntry.icon || ''; entry.badge = prevEntry.badge || '';
+          entry.tags = Array.isArray(prevEntry.tags) ? prevEntry.tags : []; entry.isNew = !!prevEntry.isNew;
+        }
         if (!DB.categories.includes(entry.category)) DB.categories.push(entry.category);
         const idx = DB.entries.findIndex(e => e.id === entry.id);
         if (idx >= 0) DB.entries[idx] = entry; else DB.entries.push(entry);
